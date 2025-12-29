@@ -1,0 +1,352 @@
+
+"use client";
+
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BookOpen, Video, Award, ArrowRight, Laptop, Tractor, Briefcase, HeartPulse, GraduationCap, Building, Shield, LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { useLanguage } from "@/hooks/use-language";
+
+
+const Users = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </svg>
+  );
+  
+const Code = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+    </svg>
+);
+
+type LearningModule = {
+  title: string;
+  description: string;
+  category: string;
+  type: 'video' | 'pdf';
+  duration: string;
+  icon: LucideIcon;
+  url: string;
+};
+
+const learningContent: Record<string, LearningModule[]> = {
+    "Common": [
+        {
+          title: "Basic English Communication practice",
+          description: "Enhance your English communication skills for everyday and professional interactions.",
+          category: "Common Learning",
+          type: "video",
+          duration: "33 min",
+          icon: GraduationCap,
+          url: "https://youtu.be/henIVlCPVIY?si=TGcCMR-qa578slss"
+        },
+        {
+          title: "Digital Literacy",
+          description: "An introductory course on digital literacy, covering essential computer and internet skills.",
+          category: "Common Learning",
+          type: "video",
+          duration: "30 min",
+          icon: Laptop,
+          url: "https://www.youtube.com/watch?v=y2kg3MOk1sY"
+        },
+        {
+          title: "Classroom Management Basics",
+          description: "Learn effective classroom management techniques to create a positive learning environment.",
+          category: "Teaching",
+          type: "video",
+          duration: "18 min",
+          icon: Briefcase,
+          url: "https://youtu.be/muql7erdmZE?si=SzjsKyIXGD8u5UnW"
+        },
+        {
+          title: "Digital Teaching Tools",
+          description: "A step-by-step guide to using Google Classroom for organizing and managing class activities.",
+          category: "Teaching",
+          type: "video",
+          duration: "60 min",
+          icon: Laptop,
+          url: "https://youtu.be/BffyLJmMJTM?si=ij3_doQU7vetUvnw"
+        },
+        {
+          title: "healthcare technology trends",
+          description: "Detailed instructions, including all trends and tools .",
+          category: "Healthcare",
+          type: "video",
+          duration: "7 min",
+          icon: HeartPulse,
+          url: "https://youtu.be/AoL6wodWzJ0?si=UN5JPuIVHRlMoWOA"
+        },
+        {
+          title: "Patient Communication Skills",
+          description: "Tips and techniques for effective communication with patients in a healthcare setting.",
+          category: "Healthcare",
+          type: "video",
+          duration: "15 min",
+          icon: Users,
+          url: "https://www.youtube.com/watch?v=qkKxDXb2C-k"
+        },
+        {
+          title: "Modern Farming Techniques",
+          description: "Explore innovative technologies transforming modern agriculture practices.",
+          category: "Agriculture",
+          type: "video",
+          duration: "28 min",
+          icon: Tractor,
+          url: "https://www.youtube.com/watch?v=TdyMxJcT7a4"
+        },
+        {
+          title: "Soil Health & Fertilizer Management",
+          description: "Understanding the importance of soil health and effective fertilizer use for sustainable farming.",
+          category: "Agriculture",
+          type: "video",
+          duration: "19 min",
+          icon: BookOpen,
+          url: "https://www.youtube.com/watch?v=lnD8E6Q1Ia0"
+        },
+        {
+          title: "Basic Computer Use",
+          description: "A beginner-friendly guide to understanding computer components and basic operations.",
+          category: "IT Sector",
+          type: "video",
+          duration: "35 min",
+          icon: Laptop,
+          url: "https://www.youtube.com/watch?v=rtnPIb6Dszk"
+        },
+        {
+          title: "Introduction to Programming",
+          description: "An introductory session on Python programming, covering basic concepts and syntax.",
+          category: "IT Sector",
+          type: "video",
+          duration: "60 min",
+          icon: Code,
+          url: "https://www.youtube.com/watch?v=kqtD5dpn9C8"
+        },
+        {
+          title: "Construction Safety Training",
+          description: "Essential safety practices and guidelines for working on construction sites.",
+          category: "Construction",
+          type: "video",
+          duration: "20 min",
+          icon: Shield,
+          url: "https://www.youtube.com/watch?v=Dhxf5mm7g1g"
+        },
+        {
+          title: "Blueprint Reading Basics",
+          description: "A beginner's guide to understanding and interpreting construction blueprints.",
+          category: "Construction",
+          type: "video",
+          duration: "30 min",
+          icon: BookOpen,
+          url: "https://www.youtube.com/watch?v=DSuP4YkaJ40"
+        },
+        {
+          title: "Aptitude & Reasoning Practice",
+          description: "Practice exercises and strategies for improving aptitude and reasoning skills for competitive exams.",
+          category: "Government Jobs",
+          type: "video",
+          duration: "60 min",
+          icon: GraduationCap,
+          url: "https://youtu.be/4ELFqarmRXQ?si=KJ4K8gWltF7a0OXv"
+        },
+        {
+          title: "Basic English Grammar & GK Preparation",
+          description: "A comprehensive tutorial on English grammar essentials for exam preparation.",
+          category: "Government Jobs",
+          type: "video",
+          duration: "2 hours",
+          icon: BookOpen,
+          url: "https://www.youtube.com/live/oQMoH3YJsYc?si=m3BbHmLk3v7XTek0"
+        },
+      ],
+      "Teaching": [
+        {
+          title: "Classroom Management Basics",
+          description: "Learn effective classroom management techniques to create a positive learning environment.",
+          category: "Teaching",
+          type: "video",
+          duration: "18 min",
+          icon: Briefcase,
+          url: "https://youtu.be/muql7erdmZE?si=SzjsKyIXGD8u5UnW"
+        },
+        {
+          title: "Digital Teaching Tools",
+          description: "A step-by-step guide to using Google Classroom for organizing and managing class activities.",
+          category: "Teaching",
+          type: "video",
+          duration: "60 min",
+          icon: Laptop,
+          url: "https://youtu.be/BffyLJmMJTM?si=ij3_doQU7vetUvnw"
+        },
+      ],
+      "Healthcare": [
+        {
+          title: "healthcare technology trends",
+          description: "Detailed instructions, including all trends and tools .",
+          category: "Healthcare",
+          type: "video",
+          duration: "7 min",
+          icon: HeartPulse,
+          url: "https://youtu.be/AoL6wodWzJ0?si=UN5JPuIVHRlMoWOA"
+        },
+        {
+          title: "Patient Communication Skills",
+          description: "Tips and techniques for effective communication with patients in a healthcare setting.",
+          category: "Healthcare",
+          type: "video",
+          duration: "15 min",
+          icon: Users,
+          url: "https://www.youtube.com/watch?v=qkKxDXb2C-k"
+        },
+      ],
+      "Farming": [
+        {
+          title: "Modern Farming Techniques",
+          description: "Explore innovative technologies transforming modern agriculture practices.",
+          category: "Agriculture",
+          type: "video",
+          duration: "28 min",
+          icon: Tractor,
+          url: "https://www.youtube.com/watch?v=TdyMxJcT7a4"
+        },
+        {
+          title: "Soil Health & Fertilizer Management",
+          description: "Understanding the importance of soil health and effective fertilizer use for sustainable farming.",
+          category: "Agriculture",
+          type: "video",
+          duration: "19 min",
+          icon: BookOpen,
+          url: "https://www.youtube.com/watch?v=lnD8E6Q1Ia0"
+        },
+      ],
+      "IT": [
+        {
+          title: "Basic Computer Use",
+          description: "A beginner-friendly guide to understanding computer components and basic operations.",
+          category: "IT Sector",
+          type: "video",
+          duration: "35 min",
+          icon: Laptop,
+          url: "https://www.youtube.com/watch?v=rtnPIb6Dszk"
+        },
+        {
+          title: "Introduction to Programming",
+          description: "An introductory session on Python programming, covering basic concepts and syntax.",
+          category: "IT Sector",
+          type: "video",
+          duration: "60 min",
+          icon: Code,
+          url: "https://www.youtube.com/watch?v=kqtD5dpn9C8"
+        },
+      ],
+      "Construction": [
+        {
+          title: "Construction Safety Training",
+          description: "Essential safety practices and guidelines for working on construction sites.",
+          category: "Construction",
+          type: "video",
+          duration: "20 min",
+          icon: Shield,
+          url: "https://www.youtube.com/watch?v=Dhxf5mm7g1g"
+        },
+        {
+          title: "Blueprint Reading Basics",
+          description: "A beginner's guide to understanding and interpreting construction blueprints.",
+          category: "Construction",
+          type: "video",
+          duration: "30 min",
+          icon: BookOpen,
+          url: "https://www.youtube.com/watch?v=DSuP4YkaJ40"
+        },
+      ],
+      "Government": [
+        {
+          title: "Aptitude & Reasoning Practice",
+          description: "Practice exercises and strategies for improving aptitude and reasoning skills for competitive exams.",
+          category: "Government Jobs",
+          type: "video",
+          duration: "60 min",
+          icon: GraduationCap,
+          url: "https://youtu.be/4ELFqarmRXQ?si=KJ4K8gWltF7a0OXv"
+        },
+        {
+          title: "Basic English Grammar & GK Preparation",
+          description: "A comprehensive tutorial on English grammar essentials for exam preparation.",
+          category: "Government Jobs",
+          type: "video",
+          duration: "2 hours",
+          icon: BookOpen,
+          url: "https://www.youtube.com/live/oQMoH3YJsYc?si=m3BbHmLk3v7XTek0"
+        },
+      ]
+};
+
+const LearningModuleCard = ({ module }: { module: LearningModule }) => (
+  <Link href={module.url} target="_blank" rel="noopener noreferrer" className="block h-full">
+    <Card
+      className="group overflow-hidden h-full flex flex-col hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+    >
+      <CardHeader className="p-4">
+        <div className="flex justify-between items-start">
+          <p className="text-xs font-bold uppercase text-primary">{module.category}</p>
+          <div className="bg-background/80 backdrop-blur-sm text-foreground text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1">
+            {module.type === 'video' ? <Video className="h-3 w-3" /> : <BookOpen className="h-3 w-3" />}
+            <span>{module.duration}</span>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="p-4 flex-grow flex flex-col">
+        <div className="flex items-start gap-4 mb-2">
+          <module.icon className="h-8 w-8 text-accent mt-1 shrink-0" />
+          <CardTitle className="text-lg font-headline leading-tight flex-grow">{module.title}</CardTitle>
+        </div>
+        <CardDescription className="text-sm">{module.description}</CardDescription>
+      </CardContent>
+    </Card>
+  </Link>
+);
+
+
+export default function LearningPage() {
+  const { t } = useLanguage();
+  const categories = [
+    { key: "Common", label: t('learning_tab_common') },
+    { key: "Teaching", label: t('learning_tab_teaching') },
+    { key: "Healthcare", label: t('learning_tab_healthcare') },
+    { key: "Farming", label: t('learning_tab_farming') },
+    { key: "IT", label: t('learning_tab_it') },
+    { key: "Construction", label: t('learning_tab_construction') },
+    { key: "Government", label: t('learning_tab_government') },
+  ];
+
+  return (
+    <div className="container mx-auto py-8 px-4">
+      <header className="mb-8 text-center">
+        <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">{t('learning_title')}</h1>
+        <p className="mt-2 text-lg text-muted-foreground">{t('learning_subtitle')}</p>
+      </header>
+
+      <Tabs defaultValue={categories[0].key} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 mb-8">
+          {categories.map(category => (
+              <TabsTrigger key={category.key} value={category.key}>{category.label}</TabsTrigger>
+          ))}
+        </TabsList>
+          {categories.map(category => (
+              <TabsContent key={category.key} value={category.key}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                      {learningContent[category.key].map((module) => (
+                          <LearningModuleCard key={module.title} module={module} />
+                      ))}
+                  </div>
+              </TabsContent>
+          ))}
+      </Tabs>
+    </div>
+  );
+}
